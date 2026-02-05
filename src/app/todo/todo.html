@@ -1,0 +1,37 @@
+<div class="todo-wrapper">
+  <div class="todo-card">
+    <h2>Todo App</h2>
+
+    
+    <div class="input-group">
+      <input type="text" placeholder="Add a new task" [(ngModel)]="newTodo" />
+      <button (click)="addTodo()">Add</button>
+    </div>
+    
+    <div class="stats">
+      <span class="pending-count">Pending: {{ pendingCount }}</span>
+      <span class="completed-count">Completed: {{ completedCount }}</span>
+    </div>
+
+    <ul>
+      <li *ngFor="let todo of todos" 
+          [ngClass]="todo.completed ? 'completed' : 'pending'">
+        <div class="todo-item">
+          <input type="checkbox" [checked]="todo.completed" (change)="toggleComplete(todo)" />
+          <span *ngIf="editingTodoId !== todo.id">{{ todo.title }}</span>
+          <input *ngIf="editingTodoId === todo.id" [(ngModel)]="todo.title" />
+        </div>
+
+        <div class="actions">
+          <button *ngIf="editingTodoId !== todo.id" (click)="editTodo(todo)">Edit</button>
+          <button *ngIf="editingTodoId === todo.id" (click)="saveTodo(todo)">Save</button>
+          <button class="delete" (click)="deleteTodo(todo.id)">Delete</button>
+        </div>
+
+        <div class="timestamp">
+          Last updated: {{ todo.updatedAt | date:'short' }}
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
